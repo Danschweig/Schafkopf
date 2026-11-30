@@ -1,5 +1,5 @@
 {
-  "version": "bavarian-corners-pilot-2026-10-22-v3",
+  "version": "bavarian-corners-pilot-2026-11-30",
   "target": "rank-and-suit-index",
   "license": "AGPL-3.0",
   "classNames": [
@@ -49,37 +49,38 @@
   ],
   "source": "https://github.com/Nikiki95/schafkopf-engine/blob/d4e4efc04973416b1aa98e2d13cd268c8fcf0f6d/schafkopf_yolo.pt",
   "sourceSha256": "2c96ad125f098e5dc6d7ce0c363ee704f212f337633395b023a8e0d512203802",
-  "checkpointSha256": "0ed9d8ceb539e73d7449a86dd17974431dee5920065bf4acc9335813ace73a74",
-  "onnxSha256": "d9d191976e8b375ee68bb5491d7bd7c78e3c102310132c27a957d82a2fa3834f",
+  "checkpointSha256": "7884548eb164c10effcc6cec5982042838d63ad5f3fcad6da39074ade32f7023",
+  "onnxSha256": "91b4aa42a14dd7d809a754eb62d1e73ce0688ad6fd4fad4d27617a1c5cb840e7",
   "training": {
     "seed": 20261022,
     "target": "rank-and-suit-index",
-    "realTrainingHands": 13,
-    "datasetSeed": 20261024,
+    "realTrainingHands": 24,
+    "realValidationHands": 0,
+    "datasetSeed": 20261123,
     "datasetGenerator": {
       "synthetic": 384,
       "patchScenes": 128,
-      "realVariantsPerHand": 48,
+      "realVariantsPerHand": 32,
       "photoBackgrounds": true,
       "validationImages": 64,
       "validationSeed": 78931
     },
-    "parentCheckpointSha256": "a469a9612a7be459862d32d5652ed45265782cdf8ec17c98983464f2e909f075",
+    "parentCheckpointSha256": "0ed9d8ceb539e73d7449a86dd17974431dee5920065bf4acc9335813ace73a74",
     "images": {
-      "train": 1136,
+      "train": 1280,
       "val": 64
     },
     "requestedEpochs": 12,
-    "provenanceSha256": "862cf82d9ae85178b19e18e52888877a0e0d841253690cb0646763033f5b7d07",
+    "provenanceSha256": "1a0751efe02d43b0fd01b64915231d06102f232dcd794ff5edc1381e8e092221",
     "internalValidationMetrics": {
-      "metrics/precision(B)": 0.96004,
-      "metrics/recall(B)": 0.95099,
-      "metrics/mAP50(B)": 0.98087,
-      "metrics/mAP50-95(B)": 0.71888,
-      "val/box_loss": 0.99772,
-      "val/cls_loss": 0.56727,
-      "val/dfl_loss": 0.87736,
-      "fitness": 0.71888
+      "metrics/precision(B)": 0.96963,
+      "metrics/recall(B)": 0.94977,
+      "metrics/mAP50(B)": 0.98413,
+      "metrics/mAP50-95(B)": 0.73717,
+      "val/box_loss": 0.94212,
+      "val/cls_loss": 0.5515,
+      "val/dfl_loss": 0.87611,
+      "fitness": 0.73717
     },
     "testImagesUsed": 0,
     "recipe": "scripts/train-card-model.py"
