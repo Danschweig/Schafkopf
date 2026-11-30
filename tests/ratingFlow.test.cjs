@@ -95,7 +95,7 @@ test("design preference: switch both layouts, retain the session and reload the 
   assert.deepEqual(restored.state(),session);
   assert.equal(restored.storage.get("schafkopf-design-v1"),"modern");
   click(button(restored,/Spiel$/));
-  assert.match(text(restored.rendered.root),/Was wird gespielt\?/);
+  assert.match(text(restored.rendered.root),/Überblick zum Abend/);
   act(()=>restored.rendered.unmount());
   const modern=app(undefined,instance.storage);
   assert.equal(page(modern).props["data-design"],"modern");

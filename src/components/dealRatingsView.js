@@ -182,7 +182,27 @@
       </div>;
     }
 
+    function DealRatingHelpDialog({onClose}){
+      const dialogRef=useRef(null);
+      useEffect(()=>{
+        const dialog=dialogRef.current;
+        dialog.showModal();
+        return ()=>dialog.close();
+      },[]);
+      return <dialog ref={dialogRef} className="join-room-dialog"
+        aria-labelledby="deal-rating-help-title" aria-describedby="deal-rating-help-description"
+        onCancel={event=>{event.preventDefault();onClose();}}
+        style={{background:C.bg1,color:C.text,border:`1px solid ${C.subBorder}`,borderRadius:14,padding:"22px 20px",margin:"auto",width:"calc(100% - 32px)",maxWidth:420,maxHeight:"calc(100dvh - 32px)",overflowY:"auto",fontFamily:"inherit",boxShadow:"0 20px 70px #0008"}}>
+        <h2 id="deal-rating-help-title" style={{fontSize:20,color:C.title,lineHeight:1.3,margin:"0 0 12px"}}>So funktioniert die Bewertung</h2>
+        <p id="deal-rating-help-description" style={{fontSize:14,lineHeight:1.65,margin:"0 0 20px"}}>
+            Pro Runde einmal die Austeilung anlegen. Jeder wählt auf seinem Handy den eigenen Spieler und bestätigt seine Kartenbewertung. Andere sehen den Wert erst, wenn Spielart und Ergebnis der Runde eingetragen sind. Die Statistik wartet ebenfalls bis dahin.
+        </p>
+        <button type="button" autoFocus onClick={onClose} style={{...s.btn(true,C.navActive),width:"100%",minHeight:44}}>Schließen</button>
+      </dialog>;
+    }
+
     function DealRatingsView({players,dealRatings,statsRatings=dealRatings,gameTypes,legacyRating,onLegacySave,onStart,onSave,onUndo,privateError,online,hasOpenDeal}){
+      const [showRatingHelp,setShowRatingHelp]=useState(false);
       const [newDealer,setNewDealer]=useState(null);
       const [selectedId,setSelectedId]=useState(()=>dealRatings[dealRatings.length-1]?.id||"");
       const [player,setPlayer]=useState("");
@@ -204,13 +224,13 @@
       }
       return <>
         {legacyRating?<LegacyDealRatingForm players={players} onSave={onLegacySave}/>:<div style={s.card("#4ab8e855",C.bg1)}>
-          <div style={s.sec}>Austeilung bewerten</div>
-          <p style={{fontSize:14,color:C.dim,marginBottom:12}}>Austeiler festlegen, dann die eigene Hand bewerten.</p>
-          <DesignSection title={<>So funktioniert die Bewertung</>} legacyBare>
-          <div style={{fontSize:13,color:C.text,lineHeight:1.5,marginBottom:10}}>
-            Pro Runde einmal die Austeilung anlegen. Jeder wählt auf seinem Handy den eigenen Spieler und bestätigt seine Kartenbewertung. Andere sehen den Wert erst, wenn Spielart und Ergebnis der Runde eingetragen sind. Die Statistik wartet ebenfalls bis dahin.
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12}}>
+            <div style={{...s.sec,margin:0}}>Austeilung bewerten</div>
+            <button type="button" aria-label="Hilfe zur Bewertung" aria-haspopup="dialog"
+              onClick={()=>setShowRatingHelp(true)} style={{...s.btn(showRatingHelp,"#4ab8e8"),minWidth:44,minHeight:44,padding:0}}>?</button>
           </div>
-          </DesignSection>
+          <p style={{fontSize:14,color:C.dim,marginBottom:12}}>Austeiler festlegen, dann die eigene Hand bewerten.</p>
+          {showRatingHelp&&<DealRatingHelpDialog onClose={()=>setShowRatingHelp(false)}/>}
           <div style={{border:`1px solid ${C.border}`,borderRadius:8,padding:10,marginBottom:12}}>
             <div style={{fontSize:13,color:C.dim,marginBottom:8}}>Für eine neue Austeilung den Austeiler wählen. Nur einmal pro Tisch anlegen.</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(100px,1fr))",gap:6}}>

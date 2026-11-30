@@ -40,7 +40,7 @@ input,textarea,select{font-size:16px!important;max-width:100%}
 .game-tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:flex-start;gap:16px;min-height:142px;padding:18px;border-radius:18px;border:1px solid var(--line);color:var(--ink);background:var(--surface);position:relative}
 .game-tabs button{color:var(--secondary)!important}
 .game-tabs button[aria-pressed="true"]{color:var(--ink)!important;font-weight:700}
-.game-symbol{color:var(--accent);font-size:25px;line-height:1}
+.game-symbol{color:var(--accent);width:25px;height:25px;display:block}
 .game-tile strong{display:block;font-size:19px;letter-spacing:-.4px;margin-bottom:3px}
 .game-tile small{display:block;color:var(--secondary);font-size:12px;font-weight:400;line-height:1.45}
 .game-arrow{position:absolute;right:17px;top:18px;color:var(--secondary)}
@@ -52,6 +52,10 @@ input,textarea,select{font-size:16px!important;max-width:100%}
 .disclosure[open]>summary::after{content:"−"}
 .disclosure>summary::-webkit-details-marker{display:none}
 .disclosure[open]{padding-bottom:15px}
+.evening-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px}
+.evening-empty{margin:0;color:var(--secondary)}
+.extra-game-options{display:grid;gap:12px}
+.extra-game-options>button:first-child{justify-self:start}
 .disclosure .disclosure{background:var(--surface-soft)}
 .primary-action{background:var(--accent)!important;color:#142820!important;border-color:transparent!important;font-weight:700!important;border-radius:14px!important;min-height:52px}
 .entry-actions{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 6px 24px #0002}

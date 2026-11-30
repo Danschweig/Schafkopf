@@ -1,7 +1,7 @@
     function HomeView(props){
       const {
       rounds,roundSummary,konten,players,tariff,
-      showCardPenalties,setShowCardPenalties,yellowCards,
+      yellowCards,
       addYellowCard,addRedCard,clearPlayerCards,
       forcedRamschActive,bockActive,visiblePlayTabs,uiPlayTab,setPlayTab,
       activePlayTab,gameTypes,isBockAllowedType,startRound,undoLastRound,
@@ -23,7 +23,13 @@
         fivePlayerMode={fivePlayerMode}/>;
 
       return <>
-        <div className="page-intro"><h1>Was wird gespielt?</h1><p>Spielart wählen und die nächste Runde eintragen.</p></div>
+        <details className="disclosure" open><summary>Überblick zum Abend</summary>
+          {rounds.length>0?<div className="evening-overview">
+            <div style={s.card()}><div style={{fontSize:12,color:C.dim}}>Letzte Runde</div><div style={{fontSize:14,fontWeight:"bold"}}>{rounds[rounds.length-1].name||`Runde ${rounds[rounds.length-1].runde}`}</div></div>
+            <div style={s.card()}><div style={{fontSize:12,color:C.dim}}>Aktuelle Führung</div><div style={{fontSize:14,fontWeight:"bold"}}>{Object.entries(konten).sort((a,b)=>b[1]-a[1])[0][0]}</div></div>
+            <div style={s.card()}><div style={{fontSize:12,color:C.dim}}>Gesamtvolumen</div><div style={{fontSize:14,fontWeight:"bold"}}>{roundSummary?roundSummary.volume.toLocaleString("de-DE"):"0"} Chips</div></div>
+          </div>:<p className="evening-empty">Noch keine Runde gespielt.</p>}
+        </details>
         {(forcedRamschActive||bockActive)&&<ForcedRoundNotice forcedRamschActive={forcedRamschActive}/>}
 
         {fivePlayerMode&&<div style={{...s.card("#a080e044",C.purpleBg),marginBottom:10}}>
@@ -46,44 +52,32 @@
         <GameTypeGrid gameTypes={gameTypes} activePlayTab={activePlayTab} isBockAllowedType={isBockAllowedType} startRound={startRound}/>
 
         <details className="disclosure"><summary>Weitere Optionen</summary>
-          <button onClick={()=>setAussetzenStep(fivePlayerMode?4:3)}
-            style={{...s.subTab(false),padding:"9px 4px",fontSize:12,color:"#a080e0",borderColor:"#a080e0"}}>
-            6+ Spatzen
-          </button>
-          <CardPenaltyPanel players={players} tariff={tariff} yellowCards={yellowCards}
-            showCardPenalties={showCardPenalties} setShowCardPenalties={setShowCardPenalties}
-            addYellowCard={addYellowCard} addRedCard={addRedCard} clearPlayerCards={clearPlayerCards}/>
-        {rounds.length>0&&<button onClick={undoLastRound} style={{...s.btn(false,"#9a5a5a"),width:"100%",padding:10,marginTop:4}}>Letzte Runde rueckgaengig</button>}
+          <div className="extra-game-options">
+            <button onClick={()=>setAussetzenStep(fivePlayerMode?4:3)}
+              style={{...s.subTab(false),padding:"9px 4px",fontSize:12,color:"#a080e0",borderColor:"#a080e0"}}>
+              6+ Spatzen
+            </button>
+            <CardPenaltyPanel players={players} tariff={tariff} yellowCards={yellowCards}
+              addYellowCard={addYellowCard} addRedCard={addRedCard} clearPlayerCards={clearPlayerCards}/>
+            {rounds.length>0&&<button onClick={undoLastRound} style={{...s.btn(false,"#9a5a5a"),width:"100%",padding:10,marginTop:4}}>Letzte Runde rueckgaengig</button>}
+          </div>
         </details>
-        {rounds.length>0&&<details className="disclosure"><summary>Überblick zum Abend</summary>
-        {rounds.length>0&&<div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8,marginBottom:16}}>
-          <div style={s.card()}><div style={{fontSize:12,color:C.dim}}>Letzte Runde</div><div style={{fontSize:14,fontWeight:"bold"}}>{rounds[rounds.length-1].name||`Runde ${rounds[rounds.length-1].runde}`}</div></div>
-          <div style={s.card()}><div style={{fontSize:12,color:C.dim}}>Aktuelle Fuehrung</div><div style={{fontSize:14,fontWeight:"bold"}}>{Object.entries(konten).sort((a,b)=>b[1]-a[1])[0][0]}</div></div>
-          <div style={s.card()}><div style={{fontSize:12,color:C.dim}}>Gesamtvolumen</div><div style={{fontSize:14,fontWeight:"bold"}}>{roundSummary?roundSummary.volume.toLocaleString("de-DE"):"0"} Chips</div></div>
-        </div>}
-
-        </details>}
-
       </>;
     }
 
     function CardPenaltyPanel({players,tariff,yellowCards,showCardPenalties,setShowCardPenalties,addYellowCard,addRedCard,clearPlayerCards}){
+      const heading=<div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center"}}>
+        <div style={{...s.sec,margin:0}}>Kartenstrafen</div>
+        <div style={{fontSize:12,color:C.dim}}>Rot: {tariff.sauspiel} an jeden</div>
+      </div>;
       return <div style={{...s.card("#d8a92855",C.mode==="light"?"#fff8df":"#1f1a0f"),padding:"9px 10px"}}>
-        <button
+        {setShowCardPenalties?<button
           onClick={()=>setShowCardPenalties(v=>!v)}
           style={{width:"100%",background:"transparent",border:"none",padding:0,cursor:"pointer",textAlign:"left"}}
           aria-expanded={showCardPenalties}
           aria-label="Kartenstrafen ein- oder ausklappen"
-        >
-          <div style={{display:"flex",justifyContent:"space-between",gap:8,alignItems:"center"}}>
-            <div style={{display:"flex",alignItems:"center",gap:8,minWidth:0}}>
-              <div style={s.sec}>Kartenstrafen</div>
-              <div style={{fontSize:13,color:C.dim}}>{showCardPenalties?"v":">"}</div>
-            </div>
-            <div style={{fontSize:12,color:C.dim}}>Rot: {tariff.sauspiel} an jeden</div>
-          </div>
-        </button>
-        {showCardPenalties&&<div style={{marginTop:7,display:"grid",gap:5}}>
+        >{heading}</button>:heading}
+        {(!setShowCardPenalties||showCardPenalties)&&<div style={{marginTop:7,display:"grid",gap:5}}>
           {players.map((p,i)=>{const y=yellowCards[p]||0;return <div key={p} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",gap:8,alignItems:"center",background:C.bg1,border:`1px solid ${y?"#d8a928":C.border}`,borderRadius:7,padding:"6px 7px"}}>
             <div style={{minWidth:0,display:"flex",alignItems:"center",gap:6}}>
               <div style={{fontSize:13,fontWeight:"bold",color:PCOLORS[i],overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p}</div>
@@ -110,13 +104,26 @@
       </div>;
     }
 
+    function GameTypeIcon({id}){
+      const paths={
+        sauspiel:"M12 20.5 4.9 13C.4 8.4 6.9 3.1 12 8c5.1-4.9 11.6.4 7.1 5L12 20.5Z",
+        hochzeit:"M12 3C10 7 4 9 4 14c0 4 4.7 5.4 8 2.5 3.3 2.9 8 1.5 8-2.5 0-5-6-7-8-11Zm0 9v7c0 1.1-.8 2-2 2m2-5-4-2m4 2 4-2",
+        wenz:"M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 5v5a3 3 0 0 0 6 0V8",
+        geier:"M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm5 5a3 3 0 0 1 3 3v2a3 3 0 0 1-6 0v-2a3 3 0 0 1 3-3Z",
+        farbsolo:"M12 3.5a7.5 7.5 0 0 1 7.5 7.5c0 2.8 1 4 1 4v1h-17v-1s1-1.2 1-4A7.5 7.5 0 0 1 12 3.5Zm-3 12.5v1a3 3 0 0 0 6 0v-1M12 3.5V2",
+        ramsch:"M8 9V6a4 4 0 0 1 8 0v3m-10 0h12a1.5 1.5 0 0 1 1.5 1.5v1a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6v-1A1.5 1.5 0 0 1 6 9Zm6 8.5c0 2-.7 3-2 4"
+      };
+      return <svg className="game-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <path d={Object.hasOwn(paths,id)?paths[id]:"M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 6v6m-3-3h6"}/>
+      </svg>;
+    }
+
     function GameTypeGrid(props){
       const {gameTypes,activePlayTab,isBockAllowedType,startRound}=props;
       if(C.legacyDesign)return <LegacyGameTypeGrid {...props}/>;
-      const symbols={sauspiel:"♡",hochzeit:"♧",wenz:"♤",geier:"♧",farbsolo:"♢",ramsch:"♤"};
       return <div className="game-grid">
         {gameTypes.filter(t=>activePlayTab.cats.includes(t.cat)&&isBockAllowedType(t)).map(t=><button key={t.id} type="button" className="game-tile" onClick={()=>startRound(t.id)}>
-          <span className="game-symbol" aria-hidden="true">{symbols[t.id]||"♧"}</span><span className="game-arrow" aria-hidden="true">↗</span>
+          <GameTypeIcon id={t.id}/><span className="game-arrow" aria-hidden="true">↗</span>
           <span><strong>{t.label}</strong><small>{t.desc}</small></span>
         </button>)}
       </div>;

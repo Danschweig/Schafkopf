@@ -62,7 +62,7 @@
             <button style={{...s.btn(form.gewonnen,"#7de87a"),flex:1,fontSize:14,padding:10}} onClick={()=>upd("gewonnen",true)}>✓ Gewonnen</button>
             <button style={{...s.btn(!form.gewonnen,"#e85d4a"),flex:1,fontSize:14,padding:10}} onClick={()=>upd("gewonnen",false)}>✗ Verloren</button>
           </div>
-          {typeCfg.hasLaufende&&<Stepper label="Laufende" value={form.laufende} max={8} onChange={v=>upd("laufende",v)}
+          {typeCfg.hasLaufende&&<Stepper label="Laufende" value={form.laufende} max={14} onChange={v=>upd("laufende",v)}
             hint={form.laufende>=(typeCfg.laufendeFrom||3)?`→ +${form.laufende} × S&L (×2)`:`Zählt ab ${typeCfg.laufendeFrom||3}`}/>}
           <div style={{fontSize:12,color:C.dim,marginTop:8}}>Tout: Schneider & Schwarz werden nicht gerechnet</div>
         </div>}
